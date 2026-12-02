@@ -982,6 +982,7 @@ class FilesystemBackend(BackendProtocol):
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 text=True,
+                encoding="utf-8",
                 cwd=rg_cwd,
             )
         except (FileNotFoundError, PermissionError, NotADirectoryError) as e:

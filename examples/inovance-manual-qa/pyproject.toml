@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=83"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inovance-manual-qa"
+version = "0.1.0"
+description = "Read-only multi-tenant Inovance Markdown manual QA with DeepAgents"
+requires-python = ">=3.11,<4.0"
+dependencies = [
+    "deepagents==0.7.44",
+    "langchain-openai>=1.8.5,<2.0.0",
+    "pyyaml>=6.0,<7.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=1.4",
+]
+lint = ["ruff>=0.15.22,<0.16.0"]
+
+[tool.uv.sources]
+deepagents = { path = "../../libs/deepagents", editable = true }
+
+[tool.setuptools.packages.find]
+include = ["inovance_qa*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["ALL"]
+# D203/D213 conflict with other selected docstring rules; Chinese strings intentionally use full-width punctuation.
+ignore = ["COM812", "D203", "D213", "ISC001", "RUF001", "TRY003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ANN001", "ANN201", "ANN202", "D1", "INP001", "PLR2004", "S101"]

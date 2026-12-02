@@ -853,6 +853,20 @@ def test_grep_literal_search_with_special_chars(tmp_path: Path, pattern: str, ex
     assert any(expected_file in m["path"] for m in matches), f"Pattern '{pattern}' not found in {expected_file}"
 
 
+def test_grep_ripgrep_decodes_utf8_output(tmp_path: Path) -> None:
+    """UTF-8 matches must not depend on the Windows system locale."""
+    require_ripgrep()
+    manual = tmp_path / "manual.md"
+    manual.write_text("# 汇川 MD 手册\n输入电源是 24VDC.\n", encoding="utf-8")
+    backend = FilesystemBackend(root_dir=tmp_path, virtual_mode=True)
+
+    result = backend.grep("输入电源", path="/")
+
+    assert result.error is None
+    assert result.matches is not None
+    assert any(match["path"] == "/manual.md" and "24VDC" in match["text"] for match in result.matches)
+
+
 def test_grep_ripgrep_glob_with_directory_component(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Regression test for #2732.
 
@@ -1362,14 +1376,17 @@ def test_ripgrep_drains_stderr_while_streaming_stdout(tmp_path: Path, monkeypatc
         stdout: int,
         stderr: int,
         text: bool,
+        encoding: str,
         cwd: str | None,
     ) -> subprocess.Popen[str]:
         assert text
+        assert encoding == "utf-8"
         return real_popen(
             [sys.executable, "-c", child_code],
             stdout=stdout,
             stderr=stderr,
             text=True,
+            encoding=encoding,
             cwd=cwd,
         )
 

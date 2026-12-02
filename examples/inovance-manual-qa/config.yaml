@@ -1,0 +1,32 @@
+manuals:
+  # The sole direct knowledge source; no vector store or index files are created.
+  root: E:\\Agent\\fusion-rag-agent\\datas\\md\\knowledges
+
+model:
+  provider: openai
+  name: Qwen/Qwen3.5-35B-A3B
+  base_url: https://api.siliconflow.cn/v1
+  # Set the API key here; do not commit this file after entering a real secret.
+  api_key: ""
+  timeout: 45
+  max_output_tokens: 2048
+  # Reasoning models such as Qwen spend the token budget on hidden thinking first.
+  # Disable it so the answer text is returned within max_output_tokens.
+  enable_thinking: false
+
+runtime:
+  # The deadline includes queueing and model calls; all limits are process-local.
+  request_timeout: 300
+  max_question_chars: 4000
+  max_concurrency: 32
+  # Assistant turns that may request tools; once spent, tools are removed and the
+  # model must answer from the passages it already read.
+  max_tool_calls: 12
+  recursion_limit: 32
+
+# Reject undeclared tenant IDs; quotas are independent and no chat history is retained or shared.
+tenants:
+  default:
+    max_concurrency: 4
+  tenant_a:
+    max_concurrency: 4
