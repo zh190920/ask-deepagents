@@ -1,0 +1,12 @@
+[
+  {
+    "id": "baseten",
+    "name": "Baseten",
+    "api_pattern": "https://inference\\.baseten\\.co",
+    "models": [
+      { "id": "zai-org/GLM-4.7", "match": { "equals": "glm-4-7" }, "price_comments": "Bare alias omitted from pydantic/genai-prices#660", "prices": { "input_mtok": 0.6, "cache_read_mtok": 0.12, "output_mtok": 2.2 } },
+      { "id": "thinkingmachines/inkling", "match": { "equals": "inkling" }, "price_comments": "Bare alias omitted from pydantic/genai-prices#660", "prices": { "input_mtok": 1.0, "cache_read_mtok": 0.17, "output_mtok": 4.05 } },
+      { "id": "thinkingmachines/inkling-small", "match": { "equals": "inkling-small" }, "price_comments": "Bare alias omitted from pydantic/genai-prices#660", "prices": { "input_mtok": 0.5, "cache_read_mtok": 0.1, "output_mtok": 1.2 } }
+    ]
+  }
+]
